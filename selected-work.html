@@ -1,0 +1,118 @@
+<style>
+:root {
+  --bg3:       #161619;
+  --text:      #ede9e1;
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'Jost', sans-serif;
+}
+
+.ss-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* SECTION */
+.ss-section { padding: 80px 0; }
+.ss-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.ss-section-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+/* GRID */
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 260px 260px;
+  gap: 2px;
+}
+.ss-grid-item {
+  overflow: hidden;
+  background: var(--bg3);
+  position: relative;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ss-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.ss-grid-item:hover img { transform: scale(1.05); }
+.ss-grid-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,12,0);
+  transition: background 0.3s;
+}
+.ss-grid-item:hover::after { background: rgba(10,10,12,0.2); }
+.ss-gi-1 { grid-column: span 5; grid-row: span 2; }
+.ss-gi-2 { grid-column: span 4; }
+.ss-gi-3 { grid-column: span 3; }
+.ss-gi-4 { grid-column: span 3; }
+.ss-gi-5 { grid-column: span 4; }
+.ss-grid-label {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(237,233,225,0.45);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ss-grid-item:hover .ss-grid-label { opacity: 1; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .ss-grid { grid-template-rows: 180px 180px; }
+}
+@media (max-width: 600px) {
+  .ss-page { padding: 0 20px; }
+  .ss-grid { display: flex; flex-direction: column; }
+  .ss-grid-item { height: 200px; }
+  .ss-gi-1 { height: 280px; }
+}
+</style>
+
+<div class="ss-page">
+  <section class="ss-section">
+    <div class="ss-section-head">
+      <h2 class="ss-section-title">Selected work</h2>
+    </div>
+    <div class="ss-grid">
+      <div class="ss-grid-item ss-gi-1">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/213d3cdb-e7a5-42ef-a67d-8e5d3727dc82/cygnusCross.jpg?format=1000w" alt="Cygnus Cross">
+        <div class="ss-grid-label">Cygnus Cross</div>
+      </div>
+      <div class="ss-grid-item ss-gi-2">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/90845489-db16-4547-adad-e7ae6a21f292/Cygnet3.jpg?format=1500w" alt="Cygnet">
+        <div class="ss-grid-label">Cygnet</div>
+      </div>
+      <div class="ss-grid-item ss-gi-3">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/3e6c17eb-a84a-4be6-8466-4c1fac7d0db9/sundewAnt.jpg?format=2500w" alt="Sundew and Ant">
+        <div class="ss-grid-label">Sundew & Ant</div>
+      </div>
+      <div class="ss-grid-item ss-gi-4">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/926dc692-d731-4e73-8601-97619f330fd4/greatTitLeap.jpg?format=750w" alt="Great Tit">
+        <div class="ss-grid-label">Great Tit</div>
+      </div>
+      <div class="ss-grid-item ss-gi-5">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/5ddf4c32-a305-4f0c-8d35-8570aa1cd8ec/greenVeinedWhite.jpg?format=1500w" alt="Green Veined White">
+        <div class="ss-grid-label">Green Veined White</div>
+      </div>
+    </div>
+  </section>
+</div>

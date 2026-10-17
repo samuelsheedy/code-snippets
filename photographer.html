@@ -1,0 +1,132 @@
+<style>
+:root {
+  --bg3:       #161619;
+  --border:    rgba(255,255,255,0.07);
+  --gold:      #c8a96e;
+  --text:      #ede9e1;
+  --text-2:    #9a9690;
+  --text-3:    #5a5854;
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'Jost', sans-serif;
+}
+
+.ss-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ABOUT */
+.ss-about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ss-about-portrait {
+  display: none; /* REMOVE THIS LINE AND RESTORE .ss-about grid-template-columns: 280px 1fr TO RE-ENABLE */
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--bg3);
+  pointer-events: auto;
+}
+.ss-about-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%);
+  transition: filter 0.4s;
+}
+.ss-about-portrait:hover img { filter: grayscale(0); }
+.ss-about-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+.ss-about-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--bg3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  aspect-ratio: 4/5;
+}
+.ss-about-eyebrow {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.ss-about-name {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+.ss-about-bio {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-2);
+  line-height: 1.85;
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+.ss-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(200,169,110,0.4);
+  padding-bottom: 3px;
+  transition: border-color 0.2s;
+}
+.ss-about-link:hover { border-color: var(--gold); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .ss-about { grid-template-columns: 1fr; gap: 32px; }
+  .ss-about-portrait { max-width: 260px; }
+}
+@media (max-width: 600px) {
+  .ss-page { padding: 0 20px; }
+}
+</style>
+
+<div class="ss-page">
+  <div class="ss-about">
+    <div class="ss-about-portrait">
+      <!-- REPLACE with portrait img tag when ready -->
+      <div class="ss-about-placeholder">Photo coming soon</div>
+    </div>
+    <div>
+      <div class="ss-about-eyebrow">The photographer</div>
+      <h2 class="ss-about-name">Samuel Sheedy</h2>
+      <p class="ss-about-bio">Kildare-based photographer specialising in dark-sky nightscapes, Irish heritage landscapes, wildlife and macro. Shooting since 2020, when Comet NEOWISE sparked a lifelong fascination with the night sky and Ireland's ancient places. Based in Leixlip, shooting across Wicklow, Meath, and beyond.</p>
+      <a href="https://www.samuelsheedyphoto.com/about" class="ss-about-link">
+        Read more
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+          <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,879 @@
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:        #0a0a0c;
+  --bg2:       #101013;
+  --bg3:       #161619;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.12);
+  --gold:      #c8a96e;
+  --gold-dim:  rgba(200,169,110,0.15);
+  --gold-faint:rgba(200,169,110,0.06);
+  --blue:      #8aafc4;
+  --text:      #ede9e1;
+  --text-2:    #9a9690;
+  --text-3:    #5a5854;
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'Jost', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.ss-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* HERO */
+.ss-hero {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2px;
+  height: 88vh;
+  min-height: 560px;
+  max-height: 780px;
+  margin-bottom: 2px;
+}
+.ss-hero-main {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg3);
+}
+.ss-hero-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 8s ease;
+}
+.ss-hero-main:hover img { transform: scale(1.03); }
+.ss-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(10,10,12,0.5) 75%, rgba(10,10,12,0.82) 100%);
+}
+.ss-hero-caption {
+  position: absolute;
+  bottom: 36px;
+  left: 36px;
+  right: 36px;
+}
+.ss-hero-eyebrow {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ss-hero-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.ss-hero-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.ss-hero-title em { font-style: italic; color: var(--gold); }
+.ss-hero-sub {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(237,233,225,0.65);
+  max-width: 380px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.ss-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  padding-bottom: 4px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ss-hero-link:hover { color: var(--gold); border-color: var(--gold); }
+.ss-hero-link svg { transition: transform 0.2s; }
+.ss-hero-link:hover svg { transform: translateX(4px); }
+.ss-hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ss-hero-secondary {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg3);
+}
+.ss-hero-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 8s ease;
+}
+.ss-hero-secondary:hover img { transform: scale(1.04); }
+.ss-hero-secondary-label {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(237,233,225,0.5);
+  background: rgba(10,10,12,0.5);
+  padding: 4px 10px;
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+.ss-hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.ss-stat {
+  background: var(--bg3);
+  padding: 20px 24px;
+  min-height: 88px;
+  border-top: 1px solid var(--border);
+}
+.ss-stat-num {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.ss-stat-label {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* SECTIONS */
+.ss-section { padding: 80px 0; }
+.ss-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.ss-section-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+.ss-section-link {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--border2);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+.ss-section-link:hover { color: var(--gold); }
+.ss-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 80px;
+}
+
+/* GENRES */
+.ss-genres {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.ss-genre-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg3);
+  aspect-ratio: 3/4;
+  cursor: pointer;
+}
+.ss-genre-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.ss-genre-card:hover img { transform: scale(1.06); }
+.ss-genre-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,12,0.85) 0%, transparent 55%);
+  transition: opacity 0.3s;
+}
+.ss-genre-card:hover .ss-genre-overlay { opacity: 0.9; }
+.ss-genre-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 24px;
+}
+.ss-genre-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.ss-genre-count {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.ss-genre-card.featured { outline: 1px solid rgba(200,169,110,0.3); }
+.ss-genre-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.ss-genre-arrow {
+  position: absolute;
+  bottom: 28px;
+  right: 24px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.ss-genre-card:hover .ss-genre-arrow { opacity: 1; transform: translateY(0); }
+
+/* GRID */
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 260px 260px;
+  gap: 2px;
+}
+.ss-grid-item {
+  overflow: hidden;
+  background: var(--bg3);
+  position: relative;
+  cursor: pointer;
+}
+.ss-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.ss-grid-item:hover img { transform: scale(1.05); }
+.ss-grid-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,12,0);
+  transition: background 0.3s;
+}
+.ss-grid-item:hover::after { background: rgba(10,10,12,0.2); }
+.ss-gi-1 { grid-column: span 5; grid-row: span 2; }
+.ss-gi-2 { grid-column: span 4; }
+.ss-gi-3 { grid-column: span 3; }
+.ss-gi-4 { grid-column: span 3; }
+.ss-gi-5 { grid-column: span 4; }
+.ss-grid-label {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(237,233,225,0.45);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ss-grid-item:hover .ss-grid-label { opacity: 1; }
+.ss-grid-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+.ss-btn-outline {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border: 1px solid var(--border2);
+  padding: 14px 36px;
+  border-radius: 2px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.ss-btn-outline:hover { color: var(--gold); border-color: rgba(200,169,110,0.4); background: var(--gold-faint); }
+
+/* PRINT */
+.ss-print-section { display: none; /* REMOVE THIS LINE TO ENABLE PRINT SECTION */ }
+.ss-print {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.ss-print-image {
+  position: relative;
+  background: var(--bg3);
+  min-height: 480px;
+}
+.ss-print-image img { width: 100%; height: 100%; object-fit: cover; }
+.ss-print-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(10,10,12,0.4));
+}
+.ss-print-info {
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+}
+.ss-print-tag {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ss-print-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+.ss-print-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.ss-print-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-2);
+  line-height: 1.8;
+  margin-bottom: 28px;
+  border-left: 1px solid var(--border2);
+  padding-left: 16px;
+}
+.ss-print-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ss-meta-item strong {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 5px;
+}
+.ss-meta-item span { font-size: 13px; font-weight: 300; color: var(--text-2); }
+.ss-print-price {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+.ss-print-price small {
+  font-size: 14px;
+  color: var(--text-3);
+  font-family: var(--sans);
+  font-weight: 300;
+  margin-left: 4px;
+}
+.ss-print-actions { display: flex; gap: 12px; }
+.ss-btn-primary {
+  flex: 1;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  padding: 14px 24px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.2s;
+  display: block;
+}
+.ss-btn-primary:hover { opacity: 0.88; }
+.ss-btn-ghost {
+  padding: 14px 20px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  display: block;
+}
+.ss-btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+/* ABOUT */
+.ss-about {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ss-about-portrait {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--bg3);
+}
+.ss-about-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%);
+  transition: filter 0.4s;
+}
+.ss-about-portrait:hover img { filter: grayscale(0); }
+.ss-about-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+.ss-about-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--bg3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  aspect-ratio: 4/5;
+}
+.ss-about-eyebrow {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.ss-about-name {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+.ss-about-bio {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-2);
+  line-height: 1.85;
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+.ss-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(200,169,110,0.4);
+  padding-bottom: 3px;
+  transition: border-color 0.2s;
+}
+.ss-about-link:hover { border-color: var(--gold); }
+
+/* INSTAGRAM */
+.ss-ig-section { padding: 72px 0; }
+.ss-ig-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.ss-ig-handle {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-2);
+}
+.ss-ig-handle span { color: var(--text); }
+.ss-ig-follow {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  border: 1px solid rgba(138,175,196,0.3);
+  padding: 9px 18px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.ss-ig-follow:hover { background: rgba(138,175,196,0.08); }
+.ss-ig-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+}
+.ss-ig-thumb {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg3);
+  position: relative;
+  cursor: pointer;
+}
+.ss-ig-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.ss-ig-thumb:hover img { transform: scale(1.08); }
+.ss-ig-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,12,0);
+  transition: background 0.3s;
+}
+.ss-ig-thumb:hover::after { background: rgba(10,10,12,0.3); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ss-fade { opacity: 0; animation: fadeUp 0.8s ease forwards; }
+.ss-fade-1 { animation-delay: 0.1s; }
+.ss-fade-2 { animation-delay: 0.25s; }
+.ss-fade-3 { animation-delay: 0.4s; }
+.ss-fade-4 { animation-delay: 0.55s; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .ss-hero { grid-template-columns: 1fr; height: 70vw; min-height: 400px; max-height: 600px; }
+  .ss-hero-right { display: none; }
+  .ss-genres { grid-template-columns: 1fr 1fr; }
+  .ss-grid { grid-template-rows: 180px 180px; }
+  .ss-print { grid-template-columns: 1fr; }
+  .ss-print-image { min-height: 300px; }
+  .ss-about { grid-template-columns: 1fr; gap: 32px; }
+  .ss-about-portrait { max-width: 260px; }
+  .ss-ig-grid { grid-template-columns: repeat(3, 1fr); }
+  .ss-ig-grid .ss-ig-thumb:nth-child(n+4) { display: none; }
+}
+@media (max-width: 600px) {
+  .ss-page { padding: 0 20px; }
+  .ss-genres { grid-template-columns: 1fr; }
+  .ss-grid { display: flex; flex-direction: column; }
+  .ss-grid-item { height: 200px; }
+  .ss-gi-1 { height: 280px; }
+  .ss-print-info { padding: 36px 28px; }
+}
+</style>
+
+<!-- HERO -->
+<div class="ss-hero">
+  <div class="ss-hero-main">
+    <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/ef98abe2-82ed-40e9-a85a-8a8a8400de3c/kevinsChurch.jpg?format=2500w" alt="Milky Way over St Kevin's Church, Glendalough">
+    <div class="ss-hero-overlay"></div>
+    <div class="ss-hero-caption">
+      <div class="ss-hero-eyebrow ss-fade ss-fade-1">Astrophotography · Glendalough</div>
+      <h1 class="ss-hero-title ss-fade ss-fade-2">Irish skies,<br><em>ancient stones</em></h1>
+      <p class="ss-hero-sub ss-fade ss-fade-3">Dark-sky nightscapes from the megalithic landscapes of Wicklow and Meath — where the oldest monuments meet the oldest light.</p>
+      <a href="https://www.samuelsheedyphoto.com/astrophotography" class="ss-hero-link ss-fade ss-fade-4">
+        View the gallery
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+          <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="ss-hero-right">
+    <div class="ss-hero-secondary">
+      <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/d0779036-c78d-4f6d-801c-e3614539f5a5/finalEdit.jpg?format=1000w" alt="Featured image">
+      <div class="ss-hero-secondary-label"><a href="https://www.samuelsheedyphoto.com/shop" style="color:inherit">Shop Prints →</a></div>
+    </div>
+    <div class="ss-hero-stats">
+      <div class="ss-stat"></div>
+      <div class="ss-stat"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GENRES -->
+<div class="ss-page">
+  <section class="ss-section">
+    <div class="ss-section-head">
+      <h2 class="ss-section-title">Browse by discipline</h2>
+      <a href="https://www.samuelsheedyphoto.com/astrophotography" class="ss-section-link">View all work</a>
+    </div>
+    <div class="ss-genres">
+      <a href="https://www.samuelsheedyphoto.com/astrophotography" style="text-decoration:none"><div class="ss-genre-card featured">
+        <span class="ss-genre-badge">Featured</span>
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/1869a075-83a1-4855-aa6f-7d841a9cd43f/loughLeneOrionSquareSpace.jpg?format=2500w" alt="Astrophotography">
+        <div class="ss-genre-overlay"></div>
+        <div class="ss-genre-body">
+          <div class="ss-genre-name">Astrophotography</div>
+          <div class="ss-genre-count"><span id="count-astro">—</span></div>
+        </div>
+        <div class="ss-genre-arrow">
+          <svg width="12" height="10" viewBox="0 0 14 10" fill="none">
+            <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div></a>
+      <a href="https://www.samuelsheedyphoto.com/wildlife" style="text-decoration:none"><div class="ss-genre-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/e5bd1348-c0ef-42f5-bf21-786ede290234/pineMarten4.jpg?format=2500w" alt="Wildlife">
+        <div class="ss-genre-overlay"></div>
+        <div class="ss-genre-body">
+          <div class="ss-genre-name">Wildlife</div>
+          <div class="ss-genre-count"><span id="count-wildlife">—</span></div>
+        </div>
+        <div class="ss-genre-arrow">
+          <svg width="12" height="10" viewBox="0 0 14 10" fill="none">
+            <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div></a>
+      <a href="https://www.samuelsheedyphoto.com/macrophotography" style="text-decoration:none"><div class="ss-genre-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/9db05b4b-834e-4040-8e1a-1494e069382b/azureDamselFly3.jpg?format=2500w" alt="Macro">
+        <div class="ss-genre-overlay"></div>
+        <div class="ss-genre-body">
+          <div class="ss-genre-name">Macro</div>
+          <div class="ss-genre-count"><span id="count-macro">—</span></div>
+        </div>
+        <div class="ss-genre-arrow">
+          <svg width="12" height="10" viewBox="0 0 14 10" fill="none">
+            <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div></a>
+      <a href="https://www.samuelsheedyphoto.com/fungi" style="text-decoration:none"><div class="ss-genre-card">
+        <img src="https://images.squarespace-cdn.com/content/680e4493303e714f8ef46850/1815c325-3b87-44e9-b40a-6bbca04b856c/Unknown.jpg?content-type=image%2Fjpeg" alt="Fungi">
+        <div class="ss-genre-overlay"></div>
+        <div class="ss-genre-body">
+          <div class="ss-genre-name">Fungi</div>
+          <div class="ss-genre-count"><span id="count-fungi">—</span></div>
+        </div>
+        <div class="ss-genre-arrow">
+          <svg width="12" height="10" viewBox="0 0 14 10" fill="none">
+            <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div></a>
+    </div>
+  </section>
+
+  <div class="ss-rule"></div>
+
+  <!-- EDITORIAL GRID -->
+  <section class="ss-section" style="padding-top:0">
+    <div class="ss-section-head">
+      <h2 class="ss-section-title">Selected work</h2>
+      <a href="https://www.samuelsheedyphoto.com/astrophotography" class="ss-section-link">Full gallery</a>
+    </div>
+    <div class="ss-grid">
+      <div class="ss-grid-item ss-gi-1">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/213d3cdb-e7a5-42ef-a67d-8e5d3727dc82/cygnusCross.jpg?format=1000w" alt="Cygnus Cross">
+        <div class="ss-grid-label">Cygnus Cross</div>
+      </div>
+      <div class="ss-grid-item ss-gi-2">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/90845489-db16-4547-adad-e7ae6a21f292/Cygnet3.jpg?format=1500w" alt="Cygnet">
+        <div class="ss-grid-label">Cygnet</div>
+      </div>
+      <div class="ss-grid-item ss-gi-3">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/3e6c17eb-a84a-4be6-8466-4c1fac7d0db9/sundewAnt.jpg?format=2500w" alt="Sundew and Ant">
+        <div class="ss-grid-label">Sundew & Ant</div>
+      </div>
+      <div class="ss-grid-item ss-gi-4">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/926dc692-d731-4e73-8601-97619f330fd4/greatTitLeap.jpg?format=750w" alt="Great Tit">
+        <div class="ss-grid-label">Great Tit</div>
+      </div>
+      <div class="ss-grid-item ss-gi-5">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/5ddf4c32-a305-4f0c-8d35-8570aa1cd8ec/greenVeinedWhite.jpg?format=1500w" alt="Green Veined White">
+        <div class="ss-grid-label">Green Veined White</div>
+      </div>
+    </div>
+    <div class="ss-grid-cta">
+      <a href="https://www.samuelsheedyphoto.com/astrophotography" class="ss-btn-outline">View all work</a>
+    </div>
+  </section>
+
+  <div class="ss-rule"></div>
+
+  <!-- PRINT (hidden — remove display:none from .ss-print-section to enable) -->
+  <section class="ss-print-section">
+    <div class="ss-section-head">
+      <h2 class="ss-section-title">Fine art prints</h2>
+      <a href="https://www.samuelsheedyphoto.com/shop" class="ss-section-link">Browse shop</a>
+    </div>
+    <div class="ss-print">
+      <div class="ss-print-image">
+        <img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/5cb61598-8852-42fb-ac02-db073cd0e1b2/redDeer1.jpg?format=2500w" alt="Red Deer print">
+        <div class="ss-print-image-overlay"></div>
+      </div>
+      <div class="ss-print-info">
+        <div class="ss-print-tag">Print of the month</div>
+        <h3 class="ss-print-title">Red Deer,<br>Irish Highlands</h3>
+        <p class="ss-print-desc">Limited edition fine art print on Hahnemühle Photo Rag. Printed in-house on Canon Pro 300. Each print is individually signed and numbered.</p>
+        <div class="ss-print-meta">
+          <div class="ss-meta-item">
+            <strong>Sizes</strong>
+            <span>A4</span>
+          </div>
+          <div class="ss-meta-item">
+            <strong>Edition</strong>
+            <span>25 prints</span>
+          </div>
+          <div class="ss-meta-item">
+            <strong>Ships</strong>
+            <span>IE &amp; EU</span>
+          </div>
+        </div>
+        <div class="ss-print-price">from €45 <small>incl. VAT</small></div>
+        <div class="ss-print-actions">
+          <a href="https://www.samuelsheedyphoto.com/shop" class="ss-btn-primary">Order Print</a>
+          <a href="https://www.samuelsheedyphoto.com/shop" class="ss-btn-ghost">View Shop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ss-rule"></div>
+
+  <!-- ABOUT -->
+  <div class="ss-about">
+    <div class="ss-about-portrait">
+      <!-- REPLACE with portrait img tag when ready -->
+      <div class="ss-about-placeholder">Photo coming soon</div>
+    </div>
+    <div>
+      <div class="ss-about-eyebrow">The photographer</div>
+      <h2 class="ss-about-name">Samuel Sheedy</h2>
+      <p class="ss-about-bio">Kildare-based photographer specialising in dark-sky nightscapes, Irish heritage landscapes, wildlife and macro. Shooting since 2020, when Comet NEOWISE sparked a lifelong fascination with the night sky and Ireland's ancient places. Based in Leixlip, shooting across Wicklow, Meath, and beyond.</p>
+      <a href="https://www.samuelsheedyphoto.com/about" class="ss-about-link">
+        Read more
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+          <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- INSTAGRAM -->
+<div style="background: var(--bg2); margin-top: 80px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="ss-page">
+    <div class="ss-ig-section">
+      <div class="ss-ig-header">
+        <div class="ss-ig-handle">Follow along — <span>@samuel.sheedy</span></div>
+        <a href="https://instagram.com/samuel.sheedy" target="_blank" class="ss-ig-follow">Follow on Instagram</a>
+      </div>
+      <div class="ss-ig-grid">
+        <a href="https://www.instagram.com/p/DKo-XButQem/" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/3e6c17eb-a84a-4be6-8466-4c1fac7d0db9/sundewAnt.jpg?format=2500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/C4VcPSOtppJ/" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/1745765527914-2ARBTXASSUK9X6GII75Y/Classibawn+Castle.jpg?format=2500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DRHfOHyDTpJ/" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/680e4493303e714f8ef46850/10b9f14a-fd7d-4c84-8d03-d2ddf3f1af67/redDeer10.jpg?content-type=image%2Fjpeg" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DQ1j4XjDTm0/?img_index=2" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/ae8a22eb-b183-4413-b35a-febfefce91e3/amethystDeceiver2.jpg?format=2500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DP_YsKfjJr3/?img_index=2" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/bd118ce4-1582-4507-af8c-5728de5234a9/Stonechat16x9l.jpg?format=1500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DYQCf4xDUTc/?img_index=4" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/680e4493303e714f8ef46850/2a8cba63-9b6c-44bd-9750-5db9a1ab5ec2/greyLagWithGoslings.jpg?content-type=image%2Fjpeg" alt="Instagram post"></a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<style>
+:root {
+  --bg2:       #101013;
+  --bg3:       #161619;
+  --border:    rgba(255,255,255,0.07);
+  --blue:      #8aafc4;
+  --text:      #ede9e1;
+  --text-2:    #9a9690;
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'Jost', sans-serif;
+}
+
+.ss-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* INSTAGRAM */
+.ss-ig-section { padding: 72px 0; }
+.ss-ig-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.ss-ig-handle {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-2);
+}
+.ss-ig-handle span { color: var(--text); }
+.ss-ig-follow {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  border: 1px solid rgba(138,175,196,0.3);
+  padding: 9px 18px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.ss-ig-follow:hover { background: rgba(138,175,196,0.08); }
+.ss-ig-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+}
+.ss-ig-thumb {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg3);
+  position: relative;
+  cursor: pointer;
+}
+.ss-ig-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.ss-ig-thumb:hover img { transform: scale(1.08); }
+.ss-ig-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,12,0);
+  transition: background 0.3s;
+}
+.ss-ig-thumb:hover::after { background: rgba(10,10,12,0.3); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .ss-ig-grid { grid-template-columns: repeat(3, 1fr); }
+  .ss-ig-grid .ss-ig-thumb:nth-child(n+4) { display: none; }
+}
+@media (max-width: 600px) {
+  .ss-page { padding: 0 20px; }
+}
+</style>
+
+<div style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="ss-page">
+    <div class="ss-ig-section">
+      <div class="ss-ig-header">
+        <div class="ss-ig-handle">Follow along — <span>@samuel.sheedy</span></div>
+        <a href="https://instagram.com/samuel.sheedy" target="_blank" class="ss-ig-follow">Follow on Instagram</a>
+      </div>
+      <div class="ss-ig-grid">
+        <a href="https://www.instagram.com/p/DKo-XButQem/" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/3e6c17eb-a84a-4be6-8466-4c1fac7d0db9/sundewAnt.jpg?format=2500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/C4VcPSOtppJ/" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/1745765527914-2ARBTXASSUK9X6GII75Y/Classibawn+Castle.jpg?format=2500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DRHfOHyDTpJ/" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/680e4493303e714f8ef46850/10b9f14a-fd7d-4c84-8d03-d2ddf3f1af67/redDeer10.jpg?content-type=image%2Fjpeg" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DQ1j4XjDTm0/?img_index=2" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/ae8a22eb-b183-4413-b35a-febfefce91e3/amethystDeceiver2.jpg?format=2500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DP_YsKfjJr3/?img_index=2" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/v1/680e4493303e714f8ef46850/bd118ce4-1582-4507-af8c-5728de5234a9/Stonechat16x9l.jpg?format=1500w" alt="Instagram post"></a>
+        <a href="https://www.instagram.com/p/DYQCf4xDUTc/?img_index=4" target="_blank" class="ss-ig-thumb"><img src="https://images.squarespace-cdn.com/content/680e4493303e714f8ef46850/2a8cba63-9b6c-44bd-9750-5db9a1ab5ec2/greyLagWithGoslings.jpg?content-type=image%2Fjpeg" alt="Instagram post"></a>
+      </div>
+    </div>
+  </div>
+</div>

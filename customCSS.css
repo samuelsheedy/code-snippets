@@ -1,0 +1,111 @@
+#header {
+  display: none !important;
+}
+
+/* Nav sits above everything */
+#ss-nav-wrap {
+  position: fixed !important;
+  z-index: 99999 !important;
+}
+
+/* Footer sits below nav drawer */
+.ss-footer-wrap {
+  position: relative !important;
+  z-index: -2 !important;
+}
+
+/* Prevent gallery sections creating stacking contexts */
+.page-section,
+.gallery-section,
+[data-sqsp-section="gallery"] {
+  z-index: auto !important;
+  isolation: auto !important;
+  transform: none !important;
+}
+
+.sqs-block-content {
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  will-change: auto !important;
+  isolation: auto !important;
+}
+
+/* Lift the block holding the nav, on every page */
+.fe-block:has(#ss-nav-wrap),
+.fe-block:has(#ss-nav-wrap) .sqs-block,
+.fe-block:has(#ss-nav-wrap) .sqs-block-content {
+  position: static !important;
+  z-index: 99999 !important;
+  transform: none !important;
+  isolation: auto !important;
+}
+
+.ss-footer-wrap * {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.fe-block-yui_3_17_2_1_1780435951665_1143,
+.fe-block-yui_3_17_2_1_1780435951665_1143 .sqs-block,
+.fe-block-yui_3_17_2_1_1780435951665_1143 .sqs-block-content {
+  position: static !important;
+  z-index: 2 !important;
+  transform: none !important;
+  isolation: auto !important;
+}
+
+.sqs-code-container {
+  pointer-events: none !important;
+}
+
+.sqs-code-container a,
+.sqs-code-container button,
+.sqs-code-container label,
+.sqs-code-container input {
+  pointer-events: all !important;
+}
+
+.page-section .sqs-block-content {
+  position: static !important;
+  transform: none !important;
+  isolation: auto !important;
+}
+
+/* Footer blocks, on every page */
+.fe-block:has(.ss-footer-wrap),
+.fe-block:has(.ss-footer-wrap) .sqs-block,
+.fe-block:has(.ss-footer-wrap) .sqs-block-content {
+  position: static !important;
+  transform: none !important;
+  isolation: auto !important;
+}
+
+.sqs-block-content {
+  pointer-events: none !important;
+}
+
+.sqs-block-content a,
+.sqs-block-content button,
+.sqs-block-content label,
+.sqs-block-content input {
+  pointer-events: all !important;
+}
+
+.sqs-block {
+  pointer-events: none !important;
+}
+
+.sqs-block a,
+.sqs-block button,
+.sqs-block label,
+.sqs-block input {
+  pointer-events: all !important;
+}
+
+.sqs-lightbox-slide-content img {
+  max-width: 90vw !important;
+  max-height: 90vh !important;
+  width: auto !important;
+  height: auto !important;
+}
