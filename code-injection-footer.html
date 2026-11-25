@@ -1,0 +1,417 @@
+<style>
+:root {
+  --bg:        #0a0a0c;
+  --border:    rgba(255,255,255,0.07);
+  --gold:      #c8a96e;
+  --gold-dim:  rgba(200,169,110,0.15);
+  --text:      #ede9e1;
+  --text-2:    #9a9690;
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'Jost', sans-serif;
+}
+
+/* Push page content below the fixed nav */
+body { padding-top: 64px; }
+
+#ss-menu-toggle { display: none; }
+
+#ss-nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: rgba(10,10,12,0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+#ss-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.ss-logo {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.ss-logo em { font-style: normal; color: var(--gold); }
+
+#ss-nav-links {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+#ss-nav-links a {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+#ss-nav-links a:hover { color: var(--text); }
+#ss-nav-links a.active { color: var(--gold); }
+
+#ss-nav-cta {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(200,169,110,0.5);
+  padding: 9px 20px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+#ss-nav-cta:hover { background: var(--gold-dim); border-color: var(--gold); }
+
+#ss-nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+#ss-nav-burger span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--text-2);
+  transition: all 0.3s;
+}
+
+#ss-nav-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  background: rgba(10,10,12,0.98);
+  border-top: 0px solid var(--border);
+}
+#ss-nav-drawer-inner {
+  padding: 8px 32px 24px;
+  display: flex;
+  flex-direction: column;
+}
+#ss-nav-drawer a {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+}
+#ss-nav-drawer a:last-child { border-bottom: none; }
+#ss-nav-drawer a:hover,
+#ss-nav-drawer a.active { color: var(--gold); }
+
+/* Open state */
+#ss-menu-toggle:checked ~ #ss-nav-wrap #ss-nav-drawer {
+  max-height: 480px;
+  border-top: 1px solid var(--border);
+}
+
+/* Burger animates to X */
+#ss-menu-toggle:checked ~ #ss-nav-wrap #ss-nav-burger span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+#ss-menu-toggle:checked ~ #ss-nav-wrap #ss-nav-burger span:nth-child(2) {
+  opacity: 0;
+}
+#ss-menu-toggle:checked ~ #ss-nav-wrap #ss-nav-burger span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  #ss-nav-links { display: none; }
+  #ss-nav-cta { display: none; }
+  #ss-nav-burger { display: flex; }
+}
+
+/* Astrophotography dropdown */
+.ss-has-drop { position: relative; }
+.ss-has-drop > a::after { content: '▾'; margin-left: 6px; font-size: 9px; }
+.ss-has-drop::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 24px;
+}
+.ss-drop {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: -20px;
+  min-width: 220px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  background: rgba(10,10,12,0.98);
+  border: 1px solid var(--border);
+  border-top: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.ss-has-drop:hover .ss-drop,
+.ss-has-drop:focus-within .ss-drop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.ss-drop a { display: block; padding: 10px 20px; }
+
+/* Mobile drawer sub-link */
+#ss-nav-drawer a.ss-drawer-sub { padding-left: 20px; font-size: 12px; }
+</style>
+
+<input type="checkbox" id="ss-menu-toggle">
+
+<div id="ss-nav-wrap">
+  <div id="ss-nav-inner">
+    <a href="/" class="ss-logo">Samuel <em>Sheedy</em></a>
+    <ul id="ss-nav-links">
+      <li><a href="/">Work</a></li>
+      <li class="ss-has-drop">
+        <a href="/astrophotography">Astrophotography</a>
+        <ul class="ss-drop">
+          <li><a href="/glendalough-astrophotography">Glendalough</a></li>
+        </ul>
+      </li>
+      <li><a href="/wildlife">Wildlife</a></li>
+      <li><a href="/macrophotography">Macro</a></li>
+      <li><a href="/fungi">Fungi</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+    <label for="ss-menu-toggle" id="ss-nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </label>
+    <a href="/shop" id="ss-nav-cta">Shop Prints</a>
+  </div>
+  <div id="ss-nav-drawer">
+    <div id="ss-nav-drawer-inner">
+      <a href="/">Work</a>
+      <a href="/astrophotography">Astrophotography</a>
+      <a href="/glendalough-astrophotography" class="ss-drawer-sub">Glendalough</a>
+      <a href="/wildlife">Wildlife</a>
+      <a href="/macrophotography">Macro</a>
+      <a href="/fungi">Fungi</a>
+      <a href="/about">About</a>
+      <a href="/shop">Shop Prints</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var here = location.pathname.replace(/\/$/, '') || '/';
+  document.querySelectorAll('#ss-nav-links a, #ss-nav-drawer a').forEach(function (a) {
+    var p = new URL(a.href).pathname.replace(/\/$/, '') || '/';
+    if (p === here) a.classList.add('active');
+  });
+})();
+</script>
+
+<style>
+:root {
+  --border2: rgba(255,255,255,0.12);
+  --text-3:  #5a5854;
+}
+
+.ss-footer-wrap {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  font-family: var(--sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ss-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px 40px;
+}
+
+.ss-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.ss-footer-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  text-decoration: none;
+  display: block;
+}
+.ss-footer-logo em { font-style: normal; color: var(--gold); }
+
+.ss-footer-tagline {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.8;
+  margin-bottom: 24px;
+  max-width: 220px;
+}
+
+.ss-footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.ss-social-link {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ss-social-link:hover { color: var(--gold); border-color: rgba(200,169,110,0.4); }
+
+.ss-footer-col h4 {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin: 0 0 20px;
+  font-family: var(--sans);
+}
+
+.ss-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.ss-footer-col ul li a {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-2);
+  text-decoration: none;
+  font-family: var(--sans);
+  transition: color 0.2s;
+}
+.ss-footer-col ul li a:hover { color: var(--gold); }
+
+.ss-footer-base {
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ss-footer-copy {
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 0.05em;
+  font-family: var(--sans);
+}
+
+@media (max-width: 900px) {
+  .ss-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 600px) {
+  .ss-footer-inner { padding: 48px 20px 32px; }
+  .ss-footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .ss-footer-base { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+
+<footer class="ss-footer-wrap">
+  <div class="ss-footer-inner">
+    <div class="ss-footer-grid">
+      <div>
+        <a href="/" class="ss-footer-logo">Samuel <em>Sheedy</em></a>
+        <div class="ss-footer-tagline">Irish astrophotography &amp; nature photography. Leixlip, Co. Kildare.</div>
+        <div class="ss-footer-social">
+          <a href="https://instagram.com/samuel.sheedy" target="_blank" rel="noopener" class="ss-social-link" aria-label="Instagram">IG</a>
+          <a href="mailto:samuel.sheedy@proton.me" class="ss-social-link" aria-label="Email">✉</a>
+        </div>
+      </div>
+      <div class="ss-footer-col">
+        <h4>Gallery</h4>
+        <ul>
+          <li><a href="/astrophotography">Astrophotography</a></li>
+          <li><a href="/glendalough-astrophotography">Glendalough</a></li>
+          <li><a href="/wildlife">Wildlife</a></li>
+          <li><a href="/macrophotography">Macrophotography</a></li>
+          <li><a href="/fungi">Fungi</a></li>
+        </ul>
+      </div>
+      <div class="ss-footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/shop">All Prints</a></li>
+          <li><a href="/shop">Limited Editions</a></li>
+        </ul>
+      </div>
+      <div class="ss-footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/samuel.sheedy" target="_blank" rel="noopener">@samuel.sheedy</a></li>
+          <li><a href="mailto:samuel.sheedy@proton.me">samuel.sheedy@proton.me</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ss-footer-base">
+      <div class="ss-footer-copy">© <span id="ss-year">2026</span> Samuel Sheedy Photography. All rights reserved.</div>
+      <div class="ss-footer-copy">Leixlip, Co. Kildare, Ireland</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('ss-year').textContent = new Date().getFullYear();
+</script>
+
+<script>
+document.getElementById('ss-year').textContent = new Date().getFullYear();
+
+var ssFooter = document.querySelector('.ss-footer-wrap');
+var ssMain = document.querySelector('#page');
+if (ssFooter && ssMain) ssMain.after(ssFooter);
+</script>
