@@ -30,9 +30,9 @@ body { padding-top: 64px; }
 }
 
 #ss-nav-inner {
-  max-width: 1200px;
+  /* Full width, with side padding matching the hero caption (36px) so the logo lines up with it */
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 36px;
   height: 64px;
   display: flex;
   align-items: center;
