@@ -156,6 +156,14 @@ body { padding-top: 64px; }
   #ss-nav-burger { display: flex; }
 }
 
+/* Centre the nav links on desktop while the Shop button is hidden.
+   The logo and an invisible spacer on the right share the leftover space equally.
+   Remove this block when the Shop button is re-enabled. */
+@media (min-width: 769px) {
+  .ss-logo { flex: 1; }
+  #ss-nav-inner::after { content: ''; flex: 1; }
+}
+
 /* Astrophotography dropdown */
 .ss-has-drop { position: relative; }
 .ss-has-drop > a::after { content: '\25BE'; margin-left: 6px; font-size: 9px; }
