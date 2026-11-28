@@ -25,7 +25,9 @@
     <label for="ss-menu-toggle" id="ss-nav-burger" aria-label="Menu">
       <span></span><span></span><span></span>
     </label>
+    <!-- SHOP HIDDEN until prints are for sale. To re-enable, remove the comment markers:
     <a href="/shop" id="ss-nav-cta">Shop Prints</a>
+    -->
   </div>
   <div id="ss-nav-drawer">
     <div id="ss-nav-drawer-inner">
@@ -36,7 +38,7 @@
       <a href="/macrophotography">Macro</a>
       <a href="/fungi">Fungi</a>
       <a href="/about">About</a>
-      <a href="/shop">Shop Prints</a>
+      <!-- SHOP HIDDEN: <a href="/shop">Shop Prints</a> -->
     </div>
   </div>
 </div>
@@ -64,6 +66,8 @@
           <li><a href="/fungi">Fungi</a></li>
         </ul>
       </div>
+      <!-- SHOP HIDDEN. To re-enable, remove the comment markers and change the
+           footer grid back to 4 columns in site.css (.ss-footer-grid):
       <div class="ss-footer-col">
         <h4>Shop</h4>
         <ul>
@@ -71,6 +75,7 @@
           <li><a href="/shop">Limited Editions</a></li>
         </ul>
       </div>
+      -->
       <div class="ss-footer-col">
         <h4>Connect</h4>
         <ul>
