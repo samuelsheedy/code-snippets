@@ -17,7 +17,12 @@
           <li><a href="/glendalough-astrophotography">Glendalough</a></li>
         </ul>
       </li>
-      <li><a href="/wildlife">Wildlife</a></li>
+      <li class="ss-has-drop">
+        <a href="/wildlife">Wildlife</a>
+        <ul class="ss-drop">
+          <li><a href="/saltee-islands-puffins">Saltee Islands Puffins</a></li>
+        </ul>
+      </li>
       <li><a href="/macrophotography">Macro</a></li>
       <li><a href="/fungi">Fungi</a></li>
       <li><a href="/about">About</a></li>
@@ -35,6 +40,7 @@
       <a href="/astrophotography">Astrophotography</a>
       <a href="/glendalough-astrophotography" class="ss-drawer-sub">Glendalough</a>
       <a href="/wildlife">Wildlife</a>
+      <a href="/saltee-islands-puffins" class="ss-drawer-sub">Saltee Islands Puffins</a>
       <a href="/macrophotography">Macro</a>
       <a href="/fungi">Fungi</a>
       <a href="/about">About</a>
@@ -62,6 +68,7 @@
           <li><a href="/astrophotography">Astrophotography</a></li>
           <li><a href="/glendalough-astrophotography">Glendalough</a></li>
           <li><a href="/wildlife">Wildlife</a></li>
+          <li><a href="/saltee-islands-puffins">Saltee Islands Puffins</a></li>
           <li><a href="/macrophotography">Macrophotography</a></li>
           <li><a href="/fungi">Fungi</a></li>
         </ul>

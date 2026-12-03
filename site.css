@@ -135,7 +135,7 @@ body { padding-top: 64px; }
 
 /* Open state */
 #ss-menu-toggle:checked ~ #ss-nav-wrap #ss-nav-drawer {
-  max-height: 480px;
+  max-height: 560px;
   border-top: 1px solid var(--border);
 }
 
@@ -164,7 +164,7 @@ body { padding-top: 64px; }
   #ss-nav-inner::after { content: ''; flex: 1; }
 }
 
-/* Astrophotography dropdown */
+/* Dropdowns (Astrophotography, Wildlife) */
 .ss-has-drop { position: relative; }
 .ss-has-drop > a::after { content: '\25BE'; margin-left: 6px; font-size: 9px; }
 .ss-has-drop::after {

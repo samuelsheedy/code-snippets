@@ -93,6 +93,7 @@ They stay pasted, rather than loaded from GitHub, so the content loads instantly
 | Astrophotography | `/astrophotography` |
 | Glendalough | `/glendalough-astrophotography` |
 | Wildlife | `/wildlife` |
+| Saltee Islands Puffins | `/saltee-islands-puffins` |
 | Macro | `/macrophotography` |
 | Fungi | `/fungi` |
 | Shop | `/shop` |
